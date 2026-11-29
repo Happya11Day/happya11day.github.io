@@ -3,7 +3,7 @@ title: C++ 实现顺序表：从初始化到增删改查
 date: 2026-11-23 00:00:00 +0800
 categories: [编程笔记, C++]
 tags: [顺序表, 数据结构, C++, 线性表]
-description: 使用 C++ 实现顺序表，并为初始化、扩容、插入、删除、查找和修改逐步添加注释。
+description: 使用 C++ 头文件和源文件实现顺序表，并为初始化、扩容、插入、删除、查找和修改逐步添加注释。
 toc: true
 comments: false
 ---
@@ -11,6 +11,8 @@ comments: false
 顺序表用一段连续的内存保存线性表，因此可以通过下标直接访问元素。这篇笔记使用 C++ 实现一个顺序表，并给每个核心操作添加注释。
 
 > 文中的“位序”从 1 开始，而 C++ 数组下标从 0 开始。例如，第 1 个元素保存在 `data[0]`。
+
+下面的代码按照 `SeqList.h` 和 `SeqList.cpp` 两个文件组织：头文件声明顺序表类型和操作接口，源文件实现这些操作并给出测试用的 `main`。
 
 <div class="article-tags">
   <span class="article-tags-label">标签：</span>
@@ -35,21 +37,43 @@ comments: false
 
 ## 二、带注释的完整代码
 
-下面的代码保留原实现，只增加注释，不对原有逻辑作修改。
+代码保留原实现和原有操作顺序，只增加注释并拆分为头文件、源文件两个部分。
+
+### 1. 头文件 `SeqList.h`
 
 ```cpp
-#include <iostream>
-#include<cstdlib>
-using namespace std;
-#define InitSize 10
+#pragma once
 
-// 顺序表的结构定义。
+// 顺序表类型：集中描述顺序表需要保存的三部分信息。
 typedef struct
 {
 	int* data;   // 指向连续存储空间
 	int Maxsize; // 当前最大容量
 	int length;  // 当前元素个数
-}Seqlist;
+} Seqlist;
+
+// 顺序表操作的接口声明。
+// 源文件实现这些函数，其他文件只需包含本头文件即可调用。
+void InitList(Seqlist& L);
+void IncreaseList(Seqlist& L, int len);
+bool ListInsert(Seqlist& L, int i, int e);
+bool ListDelete(Seqlist& L, int i, int& e);
+bool GetElem(const Seqlist& L, int i, int& e);
+int LocateElem(const Seqlist& L, int e);
+bool SetElem(Seqlist& L, int i, int e);
+void PrintList(const Seqlist& L);
+```
+
+`#pragma once` 防止同一个头文件在编译时被重复展开。结构体和函数声明放在头文件里，以便其他源文件共同使用这个顺序表类型。
+
+### 2. 源文件 `SeqList.cpp`
+
+```cpp
+#include <iostream>
+#include "SeqList.h"
+#include <cstdlib>
+using namespace std;
+#define InitSize 10
 
 // 初始化顺序表，申请初始存储空间。
 void InitList(Seqlist& L)
@@ -232,4 +256,4 @@ List(length=4): 999 30 40 50
 
 顺序表适合频繁按下标访问、元素数量相对稳定的场景；如果经常在中间插入或删除，通常可以考虑链表。
 
-[下载完整的 C++ 源文件](/assets/files/sequence-list.cpp)
+[下载合并后的单文件版本](/assets/files/sequence-list.cpp)

@@ -33,6 +33,13 @@ layout: page
         {{- post.date | date: month_format -}}
       </span>
       <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      {% if post.last_modified_at and post.last_modified_at != post.date %}
+        <span class="archive-updated small text-muted">
+          <i class="far fa-clock fa-fw me-1"></i>
+          Updated
+          {% include datetime.html date=post.last_modified_at tooltip=true lang=lang %}
+        </span>
+      {% endif %}
     </li>
 
     {% if forloop.last %}</ul>{% endif %}
