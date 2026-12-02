@@ -15,7 +15,7 @@
  * Visual Studio-inspired syntax colors.
  * Comments remain upright in both light and dark modes.
  */
-[data-bs-theme='light'] {
+:root[data-bs-theme='light'] {
   .highlight,
   .highlight .w {
     color: #000000 !important;
@@ -24,6 +24,14 @@
 
   .highlight {
     box-shadow: #d4d4d4 0 0 0 1px;
+
+    .ge {
+      font-style: italic;
+    }
+
+    .gs {
+      font-weight: 700;
+    }
 
     .k,
     .kd,
@@ -111,10 +119,48 @@
       color: #a31515 !important;
       background-color: transparent !important;
     }
+
+    .sr {
+      color: #811f3f !important;
+    }
+
+    .gh,
+    .gu {
+      color: #795e26 !important;
+      font-weight: 700;
+    }
+
+    .gp {
+      color: #808080 !important;
+    }
+
+    .gd {
+      color: #a31515 !important;
+      background-color: #ffeef0 !important;
+    }
+
+    .gi {
+      color: #22863a !important;
+      background-color: #f0fff4 !important;
+    }
+
+    .gr {
+      color: #a31515 !important;
+    }
+
+    .gl,
+    .lineno {
+      color: #237893 !important;
+    }
+  }
+
+  .code-header {
+    color: #6f6f6f;
+    border-bottom-color: #d4d4d4;
   }
 }
 
-[data-bs-theme='dark'] {
+:root[data-bs-theme='dark'] {
   .highlight,
   .highlight .w {
     color: #d4d4d4 !important;
@@ -123,6 +169,14 @@
 
   .highlight {
     box-shadow: #3c3c3c 0 0 0 1px;
+
+    .ge {
+      font-style: italic;
+    }
+
+    .gs {
+      font-weight: 700;
+    }
 
     .k,
     .kd,
@@ -210,6 +264,433 @@
       color: #f44747 !important;
       background-color: transparent !important;
     }
+
+    .sr {
+      color: #d16969 !important;
+    }
+
+    .gh,
+    .gu {
+      color: #569cd6 !important;
+      font-weight: 700;
+    }
+
+    .gp {
+      color: #808080 !important;
+    }
+
+    .gd {
+      color: #f48771 !important;
+      background-color: #3a1d1d !important;
+    }
+
+    .gi {
+      color: #89d185 !important;
+      background-color: #1f2f1f !important;
+    }
+
+    .gr {
+      color: #f44747 !important;
+    }
+
+    .gl,
+    .lineno {
+      color: #858585 !important;
+    }
+  }
+
+  .code-header {
+    color: #8b8b8b;
+    border-bottom-color: #3c3c3c;
+  }
+}
+
+/* Vibrant preview palette for one selected problem. */
+:root[data-bs-theme] .vivid-code {
+  border: 1px solid #3f4667;
+  box-shadow:
+    0 0 0 1px rgb(114 132 255 / 18%),
+    0 14px 34px rgb(29 20 71 / 34%);
+
+  .highlight,
+  .highlight .w {
+    color: #f8f8f2 !important;
+    background:
+      linear-gradient(135deg, rgb(15 18 36 / 98%), rgb(10 13 25 / 100%)) !important;
+  }
+
+  .highlight {
+    .k,
+    .kd,
+    .kn,
+    .kp,
+    .kr,
+    .kt,
+    .kv {
+      color: #ff5fd2 !important;
+      font-weight: 600;
+    }
+
+    .nf,
+    .fm,
+    .nb,
+    .bp {
+      color: #ffd166 !important;
+      font-weight: 600;
+    }
+
+    .nc,
+    .nn,
+    .no,
+    .ne,
+    .nl,
+    .py,
+    .na,
+    .nv,
+    .vc,
+    .vg,
+    .vi,
+    .vm {
+      color: #5ee7ff !important;
+    }
+
+    .o,
+    .ow {
+      color: #ff9e64 !important;
+    }
+
+    .s,
+    .sa,
+    .sc,
+    .dl,
+    .sd,
+    .s2,
+    .se,
+    .sh,
+    .sx,
+    .s1,
+    .ss,
+    .sr {
+      color: #a8ff60 !important;
+    }
+
+    .m,
+    .mb,
+    .mf,
+    .mh,
+    .mi,
+    .il,
+    .mo,
+    .mx {
+      color: #ffb86c !important;
+    }
+
+    .c,
+    .ch,
+    .cd,
+    .cm,
+    .c1,
+    .cs,
+    .cp,
+    .cpf {
+      color: #71f79f !important;
+      font-style: normal !important;
+      font-weight: 500 !important;
+    }
+
+    .gl,
+    .lineno {
+      color: #7c8cff !important;
+    }
+  }
+
+  .code-header {
+    color: #b9c7ff;
+    border-bottom-color: #343b61;
+    background: rgb(18 22 43 / 92%);
+  }
+}
+
+:root[data-bs-theme='light'] .vivid-code {
+  border-color: #d8c7ff;
+  box-shadow:
+    0 0 0 1px rgb(192 38 211 / 8%),
+    0 14px 34px rgb(88 60 140 / 14%);
+
+  .highlight,
+  .highlight pre,
+  .highlight code,
+  .rouge-code,
+  .rouge-code pre {
+    color: #111827 !important;
+    background-color: #fffdf8 !important;
+  }
+
+  .highlight {
+    background-image:
+      linear-gradient(135deg, rgb(255 253 248 / 100%), rgb(248 245 255 / 100%)) !important;
+
+    .n,
+    .nx,
+    .p,
+    .pi,
+    .w {
+      color: #111827 !important;
+    }
+
+    .k,
+    .kd,
+    .kn,
+    .kp,
+    .kr,
+    .kt,
+    .kv {
+      color: #c026d3 !important;
+    }
+
+    .nf,
+    .fm,
+    .nb,
+    .bp {
+      color: #e1007a !important;
+      font-weight: 700;
+    }
+
+    .nc,
+    .nn,
+    .no,
+    .ne,
+    .nl,
+    .py,
+    .na {
+      color: #0077b6 !important;
+    }
+
+    .nv,
+    .vc,
+    .vg,
+    .vi,
+    .vm {
+      color: #1d4ed8 !important;
+    }
+
+    .o,
+    .ow {
+      color: #dc2626 !important;
+    }
+
+    .s,
+    .sa,
+    .sc,
+    .dl,
+    .sd,
+    .s2,
+    .se,
+    .sh,
+    .sx,
+    .s1,
+    .ss,
+    .sr {
+      color: #15803d !important;
+    }
+
+    .m,
+    .mb,
+    .mf,
+    .mh,
+    .mi,
+    .il,
+    .mo,
+    .mx {
+      color: #b45309 !important;
+    }
+
+    .c,
+    .ch,
+    .cd,
+    .cm,
+    .c1,
+    .cs,
+    .cp,
+    .cpf {
+      color: #047857 !important;
+    }
+
+    .gl,
+    .lineno {
+      color: #7c3aed !important;
+    }
+  }
+
+  .code-header {
+    color: #5b4b8a;
+    border-bottom-color: #ded4f7;
+    background: #f7f3ff;
+  }
+}
+
+:root[data-bs-theme='dark'] .vivid-code {
+  .highlight pre,
+  .highlight code,
+  .rouge-code,
+  .rouge-code pre {
+    color: #f8f8f2 !important;
+    background-color: transparent !important;
+  }
+
+  .highlight {
+    .n,
+    .nx,
+    .p,
+    .pi,
+    .w {
+      color: #f8f8f2 !important;
+    }
+  }
+}
+
+/* Unified vibrant code palette across all articles. */
+:root[data-bs-theme='light'] .highlight {
+  --v-code-fg: #111827;
+  --v-code-bg: #fffdf8;
+  --v-code-image: linear-gradient(135deg, #fffdf8, #f8f5ff);
+  --v-keyword: #c026d3;
+  --v-function: #e1007a;
+  --v-type: #0077b6;
+  --v-variable: #1d4ed8;
+  --v-operator: #dc2626;
+  --v-string: #15803d;
+  --v-number: #b45309;
+  --v-comment: #047857;
+  --v-line-number: #7c3aed;
+}
+
+:root[data-bs-theme='dark'] .highlight {
+  --v-code-fg: #f8f8f2;
+  --v-code-bg: #0c1020;
+  --v-code-image: linear-gradient(135deg, #0f1224, #0a0d19);
+  --v-keyword: #ff5fd2;
+  --v-function: #ffd166;
+  --v-type: #5ee7ff;
+  --v-variable: #9cdcfe;
+  --v-operator: #ff9e64;
+  --v-string: #a8ff60;
+  --v-number: #ffb86c;
+  --v-comment: #71f79f;
+  --v-line-number: #7c8cff;
+}
+
+:root[data-bs-theme] div[class^='language-'] {
+  border: 1px solid rgb(124 140 255 / 36%);
+  box-shadow:
+    0 0 0 1px rgb(124 140 255 / 10%),
+    0 14px 34px rgb(38 30 82 / 18%);
+}
+
+:root[data-bs-theme] .highlight,
+:root[data-bs-theme] .highlight pre,
+:root[data-bs-theme] .highlight code,
+:root[data-bs-theme] .rouge-code,
+:root[data-bs-theme] .rouge-code pre {
+  color: var(--v-code-fg) !important;
+  background-color: var(--v-code-bg) !important;
+}
+
+:root[data-bs-theme] .highlight {
+  background-image: var(--v-code-image) !important;
+
+  .n,
+  .nx,
+  .p,
+  .pi,
+  .w {
+    color: var(--v-code-fg) !important;
+  }
+
+  .k,
+  .kd,
+  .kn,
+  .kp,
+  .kr,
+  .kt,
+  .kv {
+    color: var(--v-keyword) !important;
+    font-weight: 600;
+  }
+
+  .nf,
+  .fm,
+  .nb,
+  .bp {
+    color: var(--v-function) !important;
+    font-weight: 700;
+  }
+
+  .nc,
+  .nn,
+  .no,
+  .ne,
+  .nl,
+  .py,
+  .na {
+    color: var(--v-type) !important;
+  }
+
+  .nv,
+  .vc,
+  .vg,
+  .vi,
+  .vm {
+    color: var(--v-variable) !important;
+  }
+
+  .o,
+  .ow {
+    color: var(--v-operator) !important;
+  }
+
+  .s,
+  .sa,
+  .sc,
+  .dl,
+  .sd,
+  .s2,
+  .se,
+  .sh,
+  .sx,
+  .s1,
+  .ss,
+  .sr {
+    color: var(--v-string) !important;
+  }
+
+  .m,
+  .mb,
+  .mf,
+  .mh,
+  .mi,
+  .il,
+  .mo,
+  .mx {
+    color: var(--v-number) !important;
+  }
+
+  .c,
+  .ch,
+  .cd,
+  .cm,
+  .c1,
+  .cs,
+  .cp,
+  .cpf {
+    color: var(--v-comment) !important;
+    font-style: normal !important;
+    font-weight: 500 !important;
+  }
+
+  .gl,
+  .lineno {
+    color: var(--v-line-number) !important;
   }
 }
 
