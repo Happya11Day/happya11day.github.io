@@ -759,6 +759,15 @@ bool isPalindrome(char* s) {
 
 <p>&nbsp;</p>
 
+<figure>
+  <img
+    src="/assets/img/posts/container-with-most-water.jpg"
+    alt="盛最多水的容器示例：数组为 1、8、6、2、5、4、8、3、7，选中下标 1 和 8 时最大容水量为 49"
+    loading="lazy"
+  >
+  <figcaption>图：选择下标 1 和 8 的两条线时，容水量为 7 × 7 = 49。</figcaption>
+</figure>
+
 <p><strong class="example">示例 1：</strong></p>
 
 <pre>
