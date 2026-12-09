@@ -916,7 +916,7 @@ char* longestPalindrome(char* s) {
     }
 
     // 为最长回文子串和末尾的 '\0' 申请空间。
-    char* result = (char*)malloc(sizeof(char) * length + 1);
+    char* result = (char*)malloc(sizeof(char) * (length + 1));
 
     // 复制记录区间中的字符，并手动补上字符串结束符。
     strncpy(result, s + start, length);
