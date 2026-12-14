@@ -1101,6 +1101,15 @@ article[data-toc] .content {
   line-height: 1.85;
 }
 
+/* Keep every generated Contents level visible and independently clickable. */
+#toc-wrapper,
+#toc-popup-content {
+  .toc-list.is-collapsible {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
 .distance-number-line {
   margin: 1.5rem auto;
   padding: 1rem 1.15rem 0.8rem;

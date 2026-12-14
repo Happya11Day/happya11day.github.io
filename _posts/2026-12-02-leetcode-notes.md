@@ -2,13 +2,13 @@
 title: 力扣刷题记录
 date: 2026-12-02 00:00:00 +0800
 categories: [刷题笔记, LeetCode]
-tags: [LeetCode, C语言, 数组, 字符串, 双指针, 排序]
-description: 记录力扣数组、双指针与字符串相关题目的原始要求及带注释 C 语言作答。
+tags: [LeetCode, C语言, 数组, 字符串, 双指针, 链表]
+description: 记录力扣简单、中等、困难题目的原始要求、解题思路及带注释 C 语言作答。
 toc: true
 comments: false
 ---
 
-这篇记录按作答顺序整理力扣题目。下文保留力扣中文题面中的文字、示例和约束，代码保留本次作答逻辑，只补充注释和必要的空行。
+这篇记录按“简单、中等、困难”分组整理力扣题目，组内保持原有作答顺序。下文保留力扣中文题面中的文字、示例和约束，代码保留本次作答逻辑，只补充注释和必要的空行。
 
 <div class="article-tags">
   <span class="article-tags-label">标签：</span>
@@ -23,24 +23,24 @@ comments: false
 
 ## 题目索引
 
-| 作答顺序 | 力扣题号 | 题目 | 难度 | 主要方法 |
-| --- | --- | --- | --- | --- |
-| 01 | 1 | 两数之和 | 简单 | 枚举 |
-| 02 | 15 | 三数之和 | 中等 | 排序、双指针 |
-| 03 | 118 | 杨辉三角 | 简单 | 逐行构造 |
-| 04 | 18 | 四数之和 | 中等 | 排序、双指针 |
-| 05 | 16 | 最接近的三数之和 | 中等 | 排序、双指针 |
-| 06 | 125 | 验证回文串 | 简单 | 双指针、字符判断 |
-| 07 | 11 | 盛最多水的容器 | 中等 | 双指针 |
-| 08 | 5 | 最长回文子串 | 中等 | 中心扩展 |
+> 编号规则：全篇按“简单、中等、困难”分组，编号跨分组连续；组内保持原有作答顺序。
 
-## 01. 力扣 1：两数之和
+### 简单
+
+1. [01. 力扣 1：两数之和](#leetcode-1)
+2. [02. 力扣 118：杨辉三角](#leetcode-118)
+3. [03. 力扣 125：验证回文串](#leetcode-125)
+4. [04. 力扣 26：删除有序数组中的重复项](#leetcode-26)
+5. [05. 力扣 27：移除元素](#leetcode-27)
+6. [06. 力扣 28：找出字符串中第一个匹配项的下标](#leetcode-28)
+
+#### <span id="leetcode-1"></span>01. 力扣 1：两数之和
 
 **题号：** 1  
 **题目：** 两数之和  
 **难度：** 简单
 
-### 题目要求
+##### 题目要求
 
 <p>给定一个整数数组 <code>nums</code>&nbsp;和一个整数目标值 <code>target</code>，请你在该数组中找出 <strong>和为目标值 </strong><em><code>target</code></em>&nbsp; 的那&nbsp;<strong>两个</strong>&nbsp;整数，并返回它们的数组下标。</p>
 
@@ -87,7 +87,7 @@ comments: false
 
 <p><strong>进阶：</strong>你可以想出一个时间复杂度小于 <code>O(n<sup>2</sup>)</code> 的算法吗？</p>
 
-### 我的作答
+##### 我的作答
 
 ```c
 /**
@@ -123,18 +123,468 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 }
 ```
 
-### 复杂度分析
+##### 复杂度分析
 
 - 时间复杂度：`O(n²)`。外层和内层循环枚举所有可能的下标组合。
 - 空间复杂度：`O(1)`。除固定包含两个下标的返回数组外，只使用了常数个额外变量。
 
-## 02. 力扣 15：三数之和
+#### <span id="leetcode-118"></span>02. 力扣 118：杨辉三角
+
+**题号：** 118  
+**题目：** 杨辉三角  
+**难度：** 简单
+
+##### 题目要求
+
+<p>给定一个非负整数&nbsp;<code>numRows</code>。</p>
+
+<p>返回「杨辉三角」的前&nbsp;<code>numRows</code>&nbsp;行。</p>
+
+<p>在<strong>「杨辉三角」</strong>中，每个数是它左上方和右上方的数的和。</p>
+
+<p><img alt="" src="https://pic.leetcode.cn/1626927345-DZmfxB-PascalTriangleAnimated2.gif" /></p>
+
+<p>&nbsp;</p>
+
+<p><strong>示例 1:</strong></p>
+
+<pre>
+<strong>输入:</strong> numRows = 5
+<strong>输出:</strong> [[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]]
+</pre>
+
+<p><strong>示例&nbsp;2:</strong></p>
+
+<pre>
+<strong>输入:</strong> numRows = 1
+<strong>输出:</strong> [[1]]
+</pre>
+
+<p>&nbsp;</p>
+
+<p><strong>提示:</strong></p>
+
+<ul>
+	<li><code>1 &lt;= numRows &lt;= 30</code></li>
+</ul>
+
+##### 我的作答
+
+```c
+/**
+ * Return an array of arrays of size *returnSize.
+ * The sizes of the arrays are returned as *returnColumnSizes array.
+ * Note: Both returned array and *columnSizes array must be malloced, assume caller calls free().
+ */
+int** generate(int numRows, int* returnSize, int** returnColumnSizes) {
+    // 返回结果一共有 numRows 行。
+    *returnSize = numRows;
+
+    // 保存每一行包含多少个元素；第 i 行共有 i + 1 个元素。
+    *returnColumnSizes = (int*)malloc(sizeof(int) * numRows);
+
+    // 外层数组保存每一行的首地址。
+    int** result = (int**)malloc(sizeof(int*) * numRows);
+
+    for (int i = 0; i < numRows; i++)
+    {
+        int len = i + 1;
+
+        // 为当前行申请 len 个 int，并记录当前行的列数。
+        result[i] = (int*)malloc(sizeof(int) * len);
+        (*returnColumnSizes)[i] = len;
+
+        // 杨辉三角每一行的第一个数和最后一个数都是 1。
+        result[i][0] = 1;
+        result[i][i] = 1;
+
+        // 中间位置由上一行相邻的两个数相加得到：
+        // result[i][j] = result[i - 1][j - 1] + result[i - 1][j]。
+        for (int j = 1; j < i; j++)
+        {
+            result[i][j] = result[i - 1][j - 1] + result[i - 1][j];
+        }
+    }
+
+    return result;
+}
+```
+
+##### 复杂度分析
+
+- 时间复杂度：`O(numRows²)`。第 `i` 行需要处理 `i` 个位置，总处理元素数量为 `1 + 2 + ... + numRows`。
+- 空间复杂度：`O(numRows²)`。返回结果需要保存整个杨辉三角；逐行计算过程本身只使用常数个额外变量。
+
+#### <span id="leetcode-125"></span>03. 力扣 125：验证回文串
+
+**题号：** 125<br>
+**题目：** 验证回文串<br>
+**难度：** 简单
+
+##### 题目要求
+
+<p>如果在将所有大写字符转换为小写字符、并移除所有非字母数字字符之后，短语正着读和反着读都一样。则可以认为该短语是一个 <strong>回文串</strong> 。</p>
+
+<p>字母和数字都属于字母数字字符。</p>
+
+<p>给你一个字符串 <code>s</code>，如果它是 <strong>回文串</strong> ，返回 <code>true</code> ；否则，返回 <code>false</code> 。</p>
+
+<p>&nbsp;</p>
+
+<p><strong class="example">示例 1：</strong></p>
+
+<pre>
+<strong>输入：</strong>s = "A man, a plan, a canal: Panama"
+<strong>输出：</strong>true
+<strong>解释：</strong>"amanaplanacanalpanama" 是回文串。
+</pre>
+
+<p><strong class="example">示例 2：</strong></p>
+
+<pre>
+<strong>输入：</strong>s = "race a car"
+<strong>输出：</strong>false
+<strong>解释：</strong>"raceacar" 不是回文串。
+</pre>
+
+<p><strong class="example">示例 3：</strong></p>
+
+<pre>
+<strong>输入：</strong>s = " "
+<strong>输出：</strong>true
+<strong>解释：</strong>在移除除字母数字字符之后，s 是空字符串 "" 。由于空字符串正着反着读都一样，所以是回文串。
+</pre>
+
+<p>&nbsp;</p>
+
+<p><strong>提示：</strong></p>
+
+<ul>
+	<li><code>1 &lt;= s.length &lt;= 2 * 10<sup>5</sup></code></li>
+	<li><code>s</code> 仅由可打印的 ASCII 字符组成</li>
+</ul>
+
+##### 思路
+
+在字符串首尾各放一个指针。遇到非字母数字字符时只移动对应指针；两个指针都指向有效字符后，统一转成小写再比较。若出现不同字符则立即返回 `false`，否则继续向中间收缩，直到两个指针相遇。
+
+##### 我的作答
+
+```c
+bool isPalindrome(char* s) {
+    // left、right 分别从字符串首尾向中间移动。
+    int left = 0;
+    int right = strlen(s) - 1;
+
+    while (left < right)
+    {
+        // 左侧不是字母或数字时跳过它。
+        if (!isalnum(s[left]))
+        {
+            left++;
+            continue;
+        }
+
+        // 右侧不是字母或数字时跳过它。
+        if (!isalnum(s[right]))
+        {
+            right--;
+            continue;
+        }
+
+        // 有效字符需要忽略大小写后再比较。
+        if (tolower(s[left]) != tolower(s[right]))
+        {
+            return false;
+        }
+        else
+        {
+            // 当前首尾字符相同，两个指针继续向中间移动。
+            left++;
+            right--;
+        }
+    }
+
+    return true;
+}
+```
+
+##### 复杂度分析
+
+- 时间复杂度：`O(n)`。`left` 和 `right` 合计最多遍历字符串一次。
+- 空间复杂度：`O(1)`。只使用两个下标变量，没有创建过滤后的新字符串。
+
+---
+
+#### <span id="leetcode-26"></span>04. 力扣 26：删除有序数组中的重复项
+
+**题号：** 26<br>
+**题目：** 删除有序数组中的重复项<br>
+**难度：** 简单
+
+##### 题目要求
+
+<p>给你一个 <strong>非严格递增排列</strong> 的数组 <code>nums</code> ，请你 <strong>原地</strong> 删除重复出现的元素，使每个元素 <strong>只出现一次</strong> ，返回删除后数组的新长度。元素的 <strong>相对顺序</strong> 应该保持 <strong>一致</strong> 。然后返回 <code>nums</code> 中唯一元素的个数。</p>
+
+<p>考虑 <code>nums</code> 的唯一元素的数量为 <code>k</code> ，你需要做以下事情确保你的题解可以被通过：</p>
+
+<ul>
+	<li>更改数组 <code>nums</code> ，使 <code>nums</code> 的前 <code>k</code> 个元素包含唯一元素，并按照它们最初在 <code>nums</code> 中出现的顺序排列。 <code>nums</code> 的其余元素与 <code>nums</code> 的大小不重要。</li>
+	<li>返回 <code>k</code> 。</li>
+</ul>
+
+<p><strong>判题标准：</strong></p>
+
+<p>系统会用下面的代码来测试你的题解：</p>
+
+```c
+int nums[] = {...}; // 输入数组
+int expectedNums[] = {...}; // 长度正确的期望答案
+
+int k = removeDuplicates(nums); // 调用
+
+assert k == expectedNums.length;
+for (int i = 0; i < k; i++)
+{
+    assert nums[i] == expectedNums[i];
+}
+```
+
+<p>&nbsp;</p>
+
+<p><strong class="example">示例 1：</strong></p>
+
+<pre>
+<strong>输入：</strong>nums = [1,1,2]
+<strong>输出：</strong>2, nums = [1,2,_]
+<strong>解释：</strong>函数应该返回新的长度 2，并且原数组 nums 的前两个元素被修改为 1, 2。不需要考虑数组中超出新长度后面的元素。
+</pre>
+
+<p><strong class="example">示例 2：</strong></p>
+
+<pre>
+<strong>输入：</strong>nums = [0,0,1,1,1,2,2,3,3,4]
+<strong>输出：</strong>5, nums = [0,1,2,3,4,_,_,_,_,_]
+<strong>解释：</strong>函数应该返回新的长度 5，并且原数组 nums 的前五个元素被修改为 0, 1, 2, 3, 4。不需要考虑数组中超出新长度后面的元素。
+</pre>
+
+<p>&nbsp;</p>
+
+<p><strong>提示：</strong></p>
+
+<ul>
+	<li><code>1 &lt;= nums.length &lt;= 3 * 10<sup>4</sup></code></li>
+	<li><code>-100 &lt;= nums[i] &lt;= 100</code></li>
+	<li><code>nums</code> 已按 <strong>非严格递增</strong> 排列</li>
+</ul>
+
+##### 思路
+
+数组已经有序，因此重复元素一定相邻。`fast` 扫描整个数组，`slow` 指向下一个不同元素应写入的位置；每当发现新值，就把它写回 `nums[slow]`，并让 `slow` 后移。
+
+##### 我的作答
+
+```c
+int removeDuplicates(int* nums, int numsSize) {
+    // 第一个元素一定保留，slow 同时表示当前去重后的长度。
+    int fast = 1;
+    int slow = 1;
+
+    for (fast = 1; fast <= numsSize - 1; fast++)
+    {
+        // 有序数组中，只有与前一个元素不同才是首次出现的新值。
+        if (nums[fast] != nums[fast - 1])
+        {
+            nums[slow] = nums[fast];
+            slow++;
+        }
+    }
+
+    return slow;
+}
+```
+
+##### 复杂度分析
+
+- 时间复杂度：`O(n)`。`fast` 只从左到右扫描数组一次。
+- 空间复杂度：`O(1)`。直接在原数组上写回结果，没有额外申请数组。
+
+---
+
+#### <span id="leetcode-27"></span>05. 力扣 27：移除元素
+
+**题号：** 27<br>
+**题目：** 移除元素<br>
+**难度：** 简单
+
+##### 题目要求
+
+<p>给你一个数组 <code>nums</code> 和一个值 <code>val</code>，你需要 <strong>原地</strong> 移除所有数值等于 <code>val</code> 的元素。元素的顺序可能发生改变。然后返回 <code>nums</code> 中与 <code>val</code> 不同的元素的数量。</p>
+
+<p>假设 <code>nums</code> 中不等于 <code>val</code> 的元素数量为 <code>k</code>，要通过此题，您需要执行以下操作：</p>
+
+<ul>
+	<li>更改 <code>nums</code> 数组，使 <code>nums</code> 的前 <code>k</code> 个元素包含不等于 <code>val</code> 的元素。 <code>nums</code> 的其余元素和 <code>nums</code> 的大小并不重要。</li>
+	<li>返回 <code>k</code>。</li>
+</ul>
+
+<p>&nbsp;</p>
+
+<p><strong class="example">示例 1：</strong></p>
+
+<pre>
+<strong>输入：</strong>nums = [3,2,2,3], val = 3
+<strong>输出：</strong>2, nums = [2,2,_,_]
+<strong>解释：</strong>函数应该返回新的长度 2, 并且 nums 中的前两个元素均为 2。不需要考虑数组中超出新长度后面的元素。
+</pre>
+
+<p><strong class="example">示例 2：</strong></p>
+
+<pre>
+<strong>输入：</strong>nums = [0,1,2,2,3,0,4,2], val = 2
+<strong>输出：</strong>5, nums = [0,1,4,0,3,_,_,_]
+<strong>解释：</strong>函数应该返回新的长度 5, 并且 nums 中的前五个元素为 0, 1, 3, 0, 4。注意这五个元素可为任意顺序。不需要考虑数组中超出新长度后面的元素。
+</pre>
+
+<p>&nbsp;</p>
+
+<p><strong>提示：</strong></p>
+
+<ul>
+	<li><code>0 &lt;= nums.length &lt;= 100</code></li>
+	<li><code>0 &lt;= nums[i] &lt;= 50</code></li>
+	<li><code>0 &lt;= val &lt;= 100</code></li>
+</ul>
+
+##### 思路
+
+`fast` 负责遍历原数组，`slow` 指向下一个应保留元素的写入位置。当前元素不等于 `val` 时，把它写到 `nums[slow]`，并让 `slow` 后移；最终 `slow` 就是保留元素的个数。
+
+##### 我的作答
+
+```c
+int removeElement(int* nums, int numsSize, int val) {
+    // fast 扫描原数组，slow 指向下一个保留元素的写入位置。
+    int fast = 0;
+    int slow = 0;
+
+    for (fast = 0; fast < numsSize; fast++)
+    {
+        // 只把不需要移除的元素紧凑地写回数组前部。
+        if (nums[fast] != val)
+        {
+            nums[slow] = nums[fast];
+            slow++;
+        }
+    }
+
+    return slow;
+}
+```
+
+##### 复杂度分析
+
+- 时间复杂度：`O(n)`。数组只遍历一次。
+- 空间复杂度：`O(1)`。所有操作都在原数组上完成。
+
+---
+
+#### <span id="leetcode-28"></span>06. 力扣 28：找出字符串中第一个匹配项的下标
+
+**题号：** 28<br>
+**题目：** 找出字符串中第一个匹配项的下标<br>
+**难度：** 简单
+
+##### 题目要求
+
+<p>给你两个字符串 <code>haystack</code> 和 <code>needle</code> ，请你在 <code>haystack</code> 字符串中找出 <code>needle</code> 字符串的第一个匹配项的下标（下标从 0 开始）。如果 <code>needle</code> 不是 <code>haystack</code> 的一部分，则返回&nbsp; <code>-1</code><strong> 。</strong></p>
+
+<p>&nbsp;</p>
+
+<p><strong class="example">示例 1：</strong></p>
+
+<pre>
+<strong>输入：</strong>haystack = "sadbutsad", needle = "sad"
+<strong>输出：</strong>0
+<strong>解释：</strong>"sad" 在下标 0 和 6 处匹配。
+<strong>解释：</strong>第一个匹配项的下标是 0 ，所以返回 0 。
+</pre>
+
+<p><strong class="example">示例 2：</strong></p>
+
+<pre>
+<strong>输入：</strong>haystack = "leetcode", needle = "leeto"
+<strong>输出：</strong>-1
+<strong>解释：</strong>"leeto" 没有在 "leetcode" 中出现，所以返回 -1 。
+</pre>
+
+<p>&nbsp;</p>
+
+<p><strong>提示：</strong></p>
+
+<ul>
+	<li><code>1 &lt;= haystack.length, needle.length &lt;= 10<sup>4</sup></code></li>
+	<li><code>haystack</code> 和 <code>needle</code> 仅由小写英文字符组成</li>
+</ul>
+
+##### 思路
+
+`fast` 扫描 `haystack`，`slow` 记录当前已经匹配的 `needle` 长度。字符相等时继续匹配；如果完整匹配，则用 `fast - slow + 1` 计算起始下标。匹配中断时把 `fast` 退回本次尝试的起点，再让下一轮从后一个位置重新匹配。
+
+##### 我的作答
+
+```c
+int strStr(char* haystack, char* needle) {
+    int fast = 0;
+    int slow = 0;
+
+    for (fast = 0; fast < strlen(haystack); fast++)
+    {
+        if (haystack[fast] == needle[slow])
+        {
+            slow++;
+
+            // needle[slow] 为 '\0' 说明所有字符都已匹配完成。
+            if (needle[slow] == '\0')
+            {
+                return fast - slow + 1;
+            }
+        }
+        else
+        {
+            // 回到本次匹配的起点，下一轮从起点的后一个位置重新尝试。
+            fast = fast - slow;
+            slow = 0;
+        }
+    }
+
+    return -1;
+}
+```
+
+##### 复杂度分析
+
+- 时间复杂度：最坏为 `O(nm)`，其中 `n` 是 `haystack` 长度，`m` 是 `needle` 长度；匹配失败时可能多次回溯检查。
+- 空间复杂度：`O(1)`。只使用两个下标变量。
+
+---
+
+### 中等
+
+7. [07. 力扣 15：三数之和](#leetcode-15)
+8. [08. 力扣 18：四数之和](#leetcode-18)
+9. [09. 力扣 16：最接近的三数之和](#leetcode-16)
+10. [10. 力扣 11：盛最多水的容器](#leetcode-11)
+11. [11. 力扣 5：最长回文子串](#leetcode-5)
+12. [12. 力扣 19：删除链表的倒数第 N 个结点](#leetcode-19)
+
+#### <span id="leetcode-15"></span>07. 力扣 15：三数之和
 
 **题号：** 15  
 **题目：** 三数之和  
 **难度：** 中等
 
-### 题目要求
+##### 题目要求
 
 <p>给你一个整数数组 <code>nums</code> ，判断是否存在三元组 <code>[nums[i], nums[j], nums[k]]</code> 满足 <code>i != j</code>、<code>i != k</code> 且 <code>j != k</code> ，同时还满足 <code>nums[i] + nums[j] + nums[k] == 0</code> 。请你返回所有和为 <code>0</code> 且不重复的三元组。</p>
 
@@ -182,7 +632,7 @@ nums[0] + nums[3] + nums[4] = (-1) + 2 + (-1) = 0 。
 	<li><code>-10<sup>5</sup> &lt;= nums[i] &lt;= 10<sup>5</sup></code></li>
 </ul>
 
-### 我的作答
+##### 我的作答
 
 ```c
 /**
@@ -278,105 +728,18 @@ int** threeSum(int* nums, int numsSize, int* returnSize, int** returnColumnSizes
 }
 ```
 
-### 复杂度分析
+##### 复杂度分析
 
 - 时间复杂度：`O(n²)`。排序需要 `O(n log n)`，外层固定第一个数，内层双指针整体扫描一遍剩余区间，总计为 `O(n²)`。
 - 空间复杂度：除返回结果外，双指针搜索只使用 `O(1)` 个额外变量；本实现额外预分配了 `O(n²)` 个结果指针和列宽数据。
 
-## 03. 力扣 118：杨辉三角
-
-**题号：** 118  
-**题目：** 杨辉三角  
-**难度：** 简单
-
-### 题目要求
-
-<p>给定一个非负整数&nbsp;<code>numRows</code>。</p>
-
-<p>返回「杨辉三角」的前&nbsp;<code>numRows</code>&nbsp;行。</p>
-
-<p>在<strong>「杨辉三角」</strong>中，每个数是它左上方和右上方的数的和。</p>
-
-<p><img alt="" src="https://pic.leetcode.cn/1626927345-DZmfxB-PascalTriangleAnimated2.gif" /></p>
-
-<p>&nbsp;</p>
-
-<p><strong>示例 1:</strong></p>
-
-<pre>
-<strong>输入:</strong> numRows = 5
-<strong>输出:</strong> [[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]]
-</pre>
-
-<p><strong>示例&nbsp;2:</strong></p>
-
-<pre>
-<strong>输入:</strong> numRows = 1
-<strong>输出:</strong> [[1]]
-</pre>
-
-<p>&nbsp;</p>
-
-<p><strong>提示:</strong></p>
-
-<ul>
-	<li><code>1 &lt;= numRows &lt;= 30</code></li>
-</ul>
-
-### 我的作答
-
-```c
-/**
- * Return an array of arrays of size *returnSize.
- * The sizes of the arrays are returned as *returnColumnSizes array.
- * Note: Both returned array and *columnSizes array must be malloced, assume caller calls free().
- */
-int** generate(int numRows, int* returnSize, int** returnColumnSizes) {
-    // 返回结果一共有 numRows 行。
-    *returnSize = numRows;
-
-    // 保存每一行包含多少个元素；第 i 行共有 i + 1 个元素。
-    *returnColumnSizes = (int*)malloc(sizeof(int) * numRows);
-
-    // 外层数组保存每一行的首地址。
-    int** result = (int**)malloc(sizeof(int*) * numRows);
-
-    for (int i = 0; i < numRows; i++)
-    {
-        int len = i + 1;
-
-        // 为当前行申请 len 个 int，并记录当前行的列数。
-        result[i] = (int*)malloc(sizeof(int) * len);
-        (*returnColumnSizes)[i] = len;
-
-        // 杨辉三角每一行的第一个数和最后一个数都是 1。
-        result[i][0] = 1;
-        result[i][i] = 1;
-
-        // 中间位置由上一行相邻的两个数相加得到：
-        // result[i][j] = result[i - 1][j - 1] + result[i - 1][j]。
-        for (int j = 1; j < i; j++)
-        {
-            result[i][j] = result[i - 1][j - 1] + result[i - 1][j];
-        }
-    }
-
-    return result;
-}
-```
-
-### 复杂度分析
-
-- 时间复杂度：`O(numRows²)`。第 `i` 行需要处理 `i` 个位置，总处理元素数量为 `1 + 2 + ... + numRows`。
-- 空间复杂度：`O(numRows²)`。返回结果需要保存整个杨辉三角；逐行计算过程本身只使用常数个额外变量。
-
-## 04. 力扣 18：四数之和
+#### <span id="leetcode-18"></span>08. 力扣 18：四数之和
 
 **题号：** 18<br>
 **题目：** 四数之和<br>
 **难度：** 中等
 
-### 题目要求
+##### 题目要求
 
 <p>给你一个由 <code>n</code> 个整数组成的数组&nbsp;<code>nums</code> ，和一个目标值 <code>target</code> 。请你找出并返回满足下述全部条件且<strong>不重复</strong>的四元组&nbsp;<code>[nums[a], nums[b], nums[c], nums[d]]</code>&nbsp;（若两个四元组元素一一对应，则认为两个四元组重复）：</p>
 
@@ -414,7 +777,7 @@ int** generate(int numRows, int* returnSize, int** returnColumnSizes) {
 	<li><code>-10<sup>9</sup> &lt;= target &lt;= 10<sup>9</sup></code></li>
 </ul>
 
-### 我的作答
+##### 我的作答
 
 ```c
 /**
@@ -530,18 +893,18 @@ int** fourSum(int* nums, int numsSize, int target, int* returnSize, int** return
 }
 ```
 
-### 复杂度分析
+##### 复杂度分析
 
 - 时间复杂度：`O(n³)`。排序需要 `O(n log n)`，固定前两个数后使用双指针扫描剩余区间，三重循环总计为 `O(n³)`。
 - 空间复杂度：双指针搜索只使用 `O(1)` 个额外变量；返回结果最坏为 `O(n³)`，本实现也按该规模进行了预分配。
 
-## 05. 力扣 16：最接近的三数之和
+#### <span id="leetcode-16"></span>09. 力扣 16：最接近的三数之和
 
 **题号：** 16<br>
 **题目：** 最接近的三数之和<br>
 **难度：** 中等
 
-### 题目要求
+##### 题目要求
 
 <p>给定一个长度为 <code>n</code> 的整数数组&nbsp;<code>nums</code>&nbsp;和 一个目标值&nbsp;<code>target</code>。请你从 <code>nums</code> 中选出三个整数，使它们的和与&nbsp;<code>target</code>&nbsp;最接近。</p>
 
@@ -577,11 +940,11 @@ int** fourSum(int* nums, int numsSize, int target, int* returnSize, int** return
 	<li><code>-10<sup>4</sup> &lt;= target &lt;= 10<sup>4</sup></code></li>
 </ul>
 
-### 思路
+##### 思路
 
 先对数组排序，再固定第一个数 `nums[i]`，用 `left` 和 `right` 在右侧区间寻找另外两个数。每次用当前三数之和与 `target` 的差值绝对值更新答案；若当前和小于目标值就右移 `left`，否则左移 `right`。外层跳过重复的第一个数，避免重复检查相同组合。
 
-### 我的作答
+##### 我的作答
 
 ```c
 int cmp(const void* a, const void* b)
@@ -637,117 +1000,18 @@ int threeSumClosest(int* nums, int numsSize, int target) {
 }
 ```
 
-### 复杂度分析
+##### 复杂度分析
 
 - 时间复杂度：`O(n²)`。排序需要 `O(n log n)`，外层固定一个数，内层双指针最多扫描一遍剩余区间。
 - 空间复杂度：`O(1)`。除排序内部可能使用的栈空间外，只使用常数个额外变量。
 
-## 06. 力扣 125：验证回文串
-
-**题号：** 125<br>
-**题目：** 验证回文串<br>
-**难度：** 简单
-
-### 题目要求
-
-<p>如果在将所有大写字符转换为小写字符、并移除所有非字母数字字符之后，短语正着读和反着读都一样。则可以认为该短语是一个 <strong>回文串</strong> 。</p>
-
-<p>字母和数字都属于字母数字字符。</p>
-
-<p>给你一个字符串 <code>s</code>，如果它是 <strong>回文串</strong> ，返回 <code>true</code> ；否则，返回 <code>false</code> 。</p>
-
-<p>&nbsp;</p>
-
-<p><strong class="example">示例 1：</strong></p>
-
-<pre>
-<strong>输入：</strong>s = "A man, a plan, a canal: Panama"
-<strong>输出：</strong>true
-<strong>解释：</strong>"amanaplanacanalpanama" 是回文串。
-</pre>
-
-<p><strong class="example">示例 2：</strong></p>
-
-<pre>
-<strong>输入：</strong>s = "race a car"
-<strong>输出：</strong>false
-<strong>解释：</strong>"raceacar" 不是回文串。
-</pre>
-
-<p><strong class="example">示例 3：</strong></p>
-
-<pre>
-<strong>输入：</strong>s = " "
-<strong>输出：</strong>true
-<strong>解释：</strong>在移除除字母数字字符之后，s 是空字符串 "" 。由于空字符串正着反着读都一样，所以是回文串。
-</pre>
-
-<p>&nbsp;</p>
-
-<p><strong>提示：</strong></p>
-
-<ul>
-	<li><code>1 &lt;= s.length &lt;= 2 * 10<sup>5</sup></code></li>
-	<li><code>s</code> 仅由可打印的 ASCII 字符组成</li>
-</ul>
-
-### 思路
-
-在字符串首尾各放一个指针。遇到非字母数字字符时只移动对应指针；两个指针都指向有效字符后，统一转成小写再比较。若出现不同字符则立即返回 `false`，否则继续向中间收缩，直到两个指针相遇。
-
-### 我的作答
-
-```c
-bool isPalindrome(char* s) {
-    // left、right 分别从字符串首尾向中间移动。
-    int left = 0;
-    int right = strlen(s) - 1;
-
-    while (left < right)
-    {
-        // 左侧不是字母或数字时跳过它。
-        if (!isalnum(s[left]))
-        {
-            left++;
-            continue;
-        }
-
-        // 右侧不是字母或数字时跳过它。
-        if (!isalnum(s[right]))
-        {
-            right--;
-            continue;
-        }
-
-        // 有效字符需要忽略大小写后再比较。
-        if (tolower(s[left]) != tolower(s[right]))
-        {
-            return false;
-        }
-        else
-        {
-            // 当前首尾字符相同，两个指针继续向中间移动。
-            left++;
-            right--;
-        }
-    }
-
-    return true;
-}
-```
-
-### 复杂度分析
-
-- 时间复杂度：`O(n)`。`left` 和 `right` 合计最多遍历字符串一次。
-- 空间复杂度：`O(1)`。只使用两个下标变量，没有创建过滤后的新字符串。
-
-## 07. 力扣 11：盛最多水的容器
+#### <span id="leetcode-11"></span>10. 力扣 11：盛最多水的容器
 
 **题号：** 11<br>
 **题目：** 盛最多水的容器<br>
 **难度：** 中等
 
-### 题目要求
+##### 题目要求
 
 <p>给定一个长度为 <code>n</code> 的整数数组&nbsp;<code>height</code>&nbsp;。有&nbsp;<code>n</code>&nbsp;条垂线，第 <code>i</code> 条线的两个端点是&nbsp;<code>(i, 0)</code>&nbsp;和&nbsp;<code>(i, height[i])</code>&nbsp;。</p>
 
@@ -793,11 +1057,11 @@ bool isPalindrome(char* s) {
 	<li><code>0 &lt;= height[i] &lt;= 10<sup>4</sup></code></li>
 </ul>
 
-### 思路
+##### 思路
 
 容器容量由左右两条线之间的距离和较短高度共同决定。初始时选择最左、最右两条线，此时宽度最大；之后每次只移动较短的一条线。因为保留短边并缩小宽度不可能得到更大的容量，而移动短边才有机会遇到更高的线。
 
-### 我的作答
+##### 我的作答
 
 ```c
 int maxArea(int* height, int heightSize) {
@@ -827,18 +1091,18 @@ int maxArea(int* height, int heightSize) {
 }
 ```
 
-### 复杂度分析
+##### 复杂度分析
 
 - 时间复杂度：`O(n)`。左右指针合计最多移动 `n - 1` 次。
 - 空间复杂度：`O(1)`。只保存当前容量、两个指针和临时计算结果。
 
-## 08. 力扣 5：最长回文子串
+#### <span id="leetcode-5"></span>11. 力扣 5：最长回文子串
 
 **题号：** 5<br>
 **题目：** 最长回文子串<br>
 **难度：** 中等
 
-### 题目要求
+##### 题目要求
 
 <p>给你一个字符串 <code>s</code>，找到 <code>s</code> 中最长的 <strong>回文子串</strong>。</p>
 
@@ -868,11 +1132,11 @@ int maxArea(int* height, int heightSize) {
 	<li><code>s</code> 仅由数字和英文字母组成</li>
 </ul>
 
-### 思路
+##### 思路
 
 回文串一定有一个中心，并且中心可能是单个字符，也可能是两个相同字符之间的位置。依次把每个字符作为奇数长度回文的中心，把每对相邻字符作为偶数长度回文的中心，向两边扩展，更新最长回文的起点和长度。最后按照记录的范围申请空间并复制结果。
 
-### 我的作答
+##### 我的作答
 
 ```c
 char* longestPalindrome(char* s) {
@@ -926,7 +1190,220 @@ char* longestPalindrome(char* s) {
 }
 ```
 
-### 复杂度分析
+##### 复杂度分析
 
 - 时间复杂度：`O(n²)`。共有 `2n - 1` 个中心，每次扩展最坏扫描 `O(n)` 个字符。
 - 空间复杂度：`O(1)`。除长度为 `O(n)` 的返回字符串外，只使用常数个额外变量。
+
+---
+
+#### <span id="leetcode-19"></span>12. 力扣 19：删除链表的倒数第 N 个结点
+
+**题号：** 19<br>
+**题目：** 删除链表的倒数第 N 个结点<br>
+**难度：** 中等
+
+##### 题目要求
+
+<p>给你一个链表，删除链表的倒数第&nbsp;<code>n</code><em>&nbsp;</em>个结点，并且返回链表的头结点。</p>
+
+<p>&nbsp;</p>
+
+<p><strong class="example">示例 1：</strong></p>
+
+<p><img alt="删除倒数第 2 个结点前后：链表 1 → 2 → 3 → 4 → 5 变为 1 → 2 → 3 → 5" src="/assets/img/posts/remove-nth-from-end.jpg"></p>
+
+<pre>
+<strong>输入：</strong>head = [1,2,3,4,5], n = 2
+<strong>输出：</strong>[1,2,3,5]
+</pre>
+
+<p><strong class="example">示例 2：</strong></p>
+
+<pre>
+<strong>输入：</strong>head = [1], n = 1
+<strong>输出：</strong>[]
+</pre>
+
+<p><strong class="example">示例 3：</strong></p>
+
+<pre>
+<strong>输入：</strong>head = [1,2], n = 1
+<strong>输出：</strong>[1]
+</pre>
+
+<p>&nbsp;</p>
+
+<p><strong>提示：</strong></p>
+
+<ul>
+	<li>链表中结点的数目为 <code>sz</code></li>
+	<li><code>1 &lt;= sz &lt;= 30</code></li>
+	<li><code>0 &lt;= Node.val &lt;= 100</code></li>
+	<li><code>1 &lt;= n &lt;= sz</code></li>
+</ul>
+
+<p><strong>进阶：</strong>你能尝试使用一趟扫描实现吗？</p>
+
+##### 思路
+
+在链表头前增加一个 `dummy` 结点，可以统一处理“要删除的是头结点”的情况。先让 `fast` 从 `dummy` 前进 `n + 1` 步，再让 `fast` 和 `slow` 同步前进；当 `fast` 到达空指针时，`slow` 恰好位于待删除结点的前一个结点。最后修改 `slow->next` 跳过目标结点即可。
+
+##### 我的作答
+
+```c
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* removeNthFromEnd(struct ListNode* head, int n) {
+    // dummy 指向原链表头，使删除头结点时也能统一处理。
+    struct ListNode *dummy = (struct ListNode *)malloc(sizeof(struct ListNode));
+    dummy->val = 0;
+    dummy->next = head;
+
+    struct ListNode *fast = dummy;
+    struct ListNode *slow = dummy;
+
+    // 快指针先多走 n + 1 步。
+    for (int i = 0; i < n + 1; i++)
+    {
+        fast = fast->next;
+    }
+
+    // 快慢指针同时前进，fast 到空时 slow 位于待删除结点的前驱。
+    while (fast)
+    {
+        fast = fast->next;
+        slow = slow->next;
+    }
+
+    // 跳过倒数第 n 个结点。
+    slow->next = slow->next->next;
+
+    // dummy 可能被删除，真正的链表头需要从 dummy->next 读取。
+    struct ListNode *result = dummy->next;
+    free(dummy);
+    return result;
+}
+```
+
+##### 复杂度分析
+
+- 时间复杂度：`O(sz)`。快慢指针合计只遍历一轮链表。
+- 空间复杂度：`O(1)`。只增加一个哑结点和两个指针。
+
+---
+
+### 困难
+
+13. [13. 力扣 42：接雨水](#leetcode-42)
+
+#### <span id="leetcode-42"></span>13. 力扣 42：接雨水
+
+**题号：** 42<br>
+**题目：** 接雨水<br>
+**难度：** 困难
+
+##### 题目要求
+
+<p>给定&nbsp;<code>n</code> 个非负整数表示每个宽度为 <code>1</code> 的柱子的高度图，计算按此排列的柱子，下雨之后能接多少雨水。</p>
+
+<p>&nbsp;</p>
+
+<p><strong class="example">示例 1：</strong></p>
+
+<p><img alt="接雨水示例：数组为 0、1、0、2、1、0、1、3、2、1、2、1，蓝色部分表示接到的 6 单位雨水" src="/assets/img/posts/rainwater-trap.png"></p>
+
+<pre>
+<strong>输入：</strong>height = [0,1,0,2,1,0,1,3,2,1,2,1]
+<strong>输出：</strong>6
+<strong>解释：</strong>上面是由数组 [0,1,0,2,1,0,1,3,2,1,2,1] 表示的高度图，在这种情况下，可以接 6 个单位的雨水（蓝色部分表示雨水）。
+</pre>
+
+<p><strong class="example">示例 2：</strong></p>
+
+<pre>
+<strong>输入：</strong>height = [4,2,0,3,2,5]
+<strong>输出：</strong>9
+</pre>
+
+<p>&nbsp;</p>
+
+<p><strong>提示：</strong></p>
+
+<ul>
+	<li><code>n == height.length</code></li>
+	<li><code>1 &lt;= n &lt;= 2 * 10<sup>4</sup></code></li>
+	<li><code>0 &lt;= height[i] &lt;= 10<sup>5</sup></code></li>
+</ul>
+
+##### 解题思路
+
+先求所有柱子的高度和 `sum_pillars`，再从左到右计算每个位置的左侧最高柱 `leftMax`，把这些值累加得到 `sum_left`；从右到左计算每个位置的右侧最高柱 `rightMax`，把这些值累加得到 `sum_right`。
+
+可以把整个高度图看成一个高度为 `max_height`、宽度为 `heightSize` 的大长方形。把它划分为柱子、雨水和空白三部分后，可以得到：
+
+```text
+雨水 = sum_left + sum_right - sum_pillars - max_height × heightSize
+```
+
+<p><img alt="把整个区域划分为柱子、雨水和空白，红框表示高度乘以宽度的完整长方形" src="/assets/img/posts/rainwater-dp-1.webp" loading="lazy"></p>
+
+<p><img alt="正向遍历得到 leftMax，反向遍历得到 rightMax，重叠后得到可接雨水总量" src="/assets/img/posts/rainwater-dp-2.webp" loading="lazy"></p>
+
+在两个方向的最大高度叠加后，每个位置重复计算了柱子本身和大长方形的公共部分，因此把 `sum_pillars` 和 `max_height × heightSize` 减去即可得到真正的雨水量。中间结果可能超过 `int` 范围，所以最终计算使用 `long long`。
+
+##### 我的作答
+
+```c
+int trap(int* height, int heightSize) {
+    // 先统计所有柱子的高度和。
+    int sum_pillars = 0;
+    for (int i = 0; i < heightSize; i++)
+    {
+        sum_pillars += height[i];
+    }
+
+    int max_height = 0;
+    int cur_max = 0;
+    int sum_left = 0;
+
+    // 从左到右求每个位置的 leftMax，并累加。
+    for (int i = 0; i < heightSize; i++)
+    {
+        if (height[i] > cur_max)
+        {
+            cur_max = height[i];
+        }
+        sum_left += cur_max;
+    }
+    max_height = cur_max;
+
+    // 从右到左求每个位置的 rightMax，并累加。
+    cur_max = 0;
+    int sum_right = 0;
+    for (int i = heightSize - 1; i >= 0; i--)
+    {
+        if (height[i] > cur_max)
+        {
+            cur_max = height[i];
+        }
+        sum_right += cur_max;
+    }
+
+    // 中间结果可能超过 int 范围，因此使用 long long 计算。
+    long long result = 0;
+    result = (long long)sum_left + sum_right - sum_pillars - (max_height * heightSize);
+
+    return (int)result;
+}
+```
+
+##### 复杂度分析
+
+- 时间复杂度：`O(n)`。分别进行一次正向遍历和一次反向遍历。
+- 空间复杂度：`O(1)`。只使用常数个累计变量，没有创建左右最大值数组。
