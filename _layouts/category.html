@@ -6,31 +6,137 @@ layout: page
 {% include lang.html %}
 
 {% assign posts = page.posts | sort: 'date' | reverse %}
+{% assign child_categories = '' | split: '' %}
 
-<div id="page-category" class="tag-archive">
-  <header class="tag-archive-header">
-    <div>
-      <p class="tag-index-eyebrow">CATEGORY ARCHIVE</p>
-      <h1>
-        <i class="far fa-folder-open fa-fw" aria-hidden="true"></i>
-        {{ page.title }}
-      </h1>
-      <p class="tag-archive-description">共 {{ posts | size }} 篇归入此分类的文章。</p>
+{% for post in posts %}
+  {% assign child_category = '' %}
+  {% if post.categories[0] == page.title %}
+    {% assign child_category = post.categories[1] %}
+  {% elsif post.categories[1] == page.title %}
+    {% assign child_category = post.categories[2] %}
+  {% elsif post.categories[2] == page.title %}
+    {% assign child_category = post.categories[3] %}
+  {% endif %}
+
+  {% if child_category != '' %}
+    {% unless child_categories contains child_category %}
+      {% assign child_categories = child_categories | push: child_category %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+
+{% assign child_categories = child_categories | sort %}
+{% assign child_categories_size = child_categories | size %}
+
+{% if child_categories_size > 0 %}
+  <div class="card categories">
+    <div
+      id="h_0"
+      class="card-header d-flex justify-content-between hide-border-bottom"
+    >
+      <span class="ms-2">
+        <i class="far fa-folder-open fa-fw"></i>
+
+        <a href="{{ page.url | relative_url }}" class="mx-2">{{ page.title }}</a>
+
+        <span class="text-muted small font-weight-light">
+          {{ child_categories_size }}
+          {% if child_categories_size > 1 %}
+            {{
+              site.data.locales[lang].categories.category_measure.plural
+              | default: site.data.locales[lang].categories.category_measure
+            }}
+          {% else %}
+            {{
+              site.data.locales[lang].categories.category_measure.singular
+              | default: site.data.locales[lang].categories.category_measure
+            }}
+          {% endif -%}
+          ,
+
+          {{ posts | size }}
+
+          {% if posts.size > 1 %}
+            {{
+              site.data.locales[lang].categories.post_measure.plural
+              | default: site.data.locales[lang].categories.post_measure
+            }}
+          {% else %}
+            {{
+              site.data.locales[lang].categories.post_measure.singular
+              | default: site.data.locales[lang].categories.post_measure
+            }}
+          {% endif %}
+        </span>
+      </span>
+
+      <a
+        href="#l_0"
+        data-bs-toggle="collapse"
+        aria-expanded="true"
+        aria-label="h_0-trigger"
+        class="category-trigger hide-border-bottom"
+      >
+        <i class="fas fa-fw fa-angle-down"></i>
+      </a>
     </div>
-    <a class="tag-archive-back" href="{{ '/categories/' | relative_url }}">
-      <i class="fas fa-arrow-left fa-xs" aria-hidden="true"></i>
-      全部分类
-    </a>
-  </header>
 
-  <ul class="tag-archive-posts">
-    {% for post in posts %}
-      <li>
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        <time datetime="{{ post.date | date_to_xmlschema }}">
-          {{ post.date | date: '%Y-%m-%d' }}
-        </time>
-      </li>
-    {% endfor %}
-  </ul>
-</div>
+    <div id="l_0" class="collapse show" aria-expanded="true">
+      <ul class="list-group">
+        {% for child_category in child_categories %}
+          {% assign child_posts = site.categories[child_category] %}
+          {% capture child_category_url %}/categories/{{ child_category | slugify | url_encode }}/{% endcapture %}
+          <li class="list-group-item">
+            <i class="far fa-folder fa-fw"></i>
+
+            <a href="{{ child_category_url | relative_url }}" class="mx-2">{{ child_category }}</a>
+
+            <span class="text-muted small font-weight-light">
+              {{ child_posts | size }}
+
+              {% if child_posts.size > 1 %}
+                {{
+                  site.data.locales[lang].categories.post_measure.plural
+                  | default: site.data.locales[lang].categories.post_measure
+                }}
+              {% else %}
+                {{
+                  site.data.locales[lang].categories.post_measure.singular
+                  | default: site.data.locales[lang].categories.post_measure
+                }}
+              {% endif %}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% else %}
+  <div id="page-category" class="tag-archive">
+    <header class="tag-archive-header">
+      <div>
+        <p class="tag-index-eyebrow">CATEGORY ARCHIVE</p>
+        <h1>
+          <i class="far fa-folder-open fa-fw" aria-hidden="true"></i>
+          {{ page.title }}
+        </h1>
+        <p class="tag-archive-description">共 {{ posts | size }} 篇归入此分类的文章。</p>
+      </div>
+      <a class="tag-archive-back" href="{{ '/categories/' | relative_url }}">
+        <i class="fas fa-arrow-left fa-xs" aria-hidden="true"></i>
+        全部分类
+      </a>
+    </header>
+
+    <ul class="tag-archive-posts">
+      {% for post in posts %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <time datetime="{{ post.date | date_to_xmlschema }}">
+            {{ post.date | date: '%Y-%m-%d' }}
+          </time>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
