@@ -2,7 +2,7 @@
 title: 力扣刷题记录
 date: 2026-12-02 00:00:00 +0800
 categories: [刷题笔记, LeetCode]
-tags: [LeetCode, C语言, 数组, 字符串, 双指针, 链表]
+tags: [LeetCode, C语言, 数组, 字符串, 双指针, 动态规划]
 description: 记录力扣简单、中等、困难题目的原始要求、解题思路及带注释 C 语言作答。
 toc: true
 comments: false
@@ -577,6 +577,9 @@ int strStr(char* haystack, char* needle) {
 10. [10. 力扣 11：盛最多水的容器](#leetcode-11)
 11. [11. 力扣 5：最长回文子串](#leetcode-5)
 12. [12. 力扣 19：删除链表的倒数第 N 个结点](#leetcode-19)
+13. [13. 力扣 1992：找到所有的农场组](#leetcode-1992)
+14. [14. 力扣 3738：替换至多一个元素后最长非递减子数组](#leetcode-3738)
+15. [15. 力扣 3872：替换最多一个元素后的最长等差子数组](#leetcode-3872)
 
 #### <span id="leetcode-15"></span>07. 力扣 15：三数之和
 
@@ -1298,11 +1301,626 @@ struct ListNode* removeNthFromEnd(struct ListNode* head, int n) {
 
 ---
 
+#### <span id="leetcode-1992"></span>13. 力扣 1992：找到所有的农场组
+
+**题号：** 1992<br>
+**题目：** 找到所有的农场组<br>
+**难度：** 中等
+
+##### 题目要求
+
+<p>给你一个下标从 <strong>0</strong> 开始、大小为 <code>m x n</code> 的二进制矩阵 <code>land</code> ，其中 <code>0</code> 表示一单位的森林土地，<code>1</code> 表示一单位的农场土地。</p>
+
+<p>为了让农场保持有序，农场土地之间以矩形的 <strong>农场组</strong> 的形式存在。每一个农场组都 <strong>仅</strong> 包含农场土地。且题目保证不会有两个农场组相邻，也就是说一个农场组中的任何一块土地都 <strong>不会</strong> 与另一个农场组的任何一块土地在四个方向上相邻。</p>
+
+<p><code>land</code> 可以用坐标系统表示，其中 <code>land</code> 左上角坐标为 <code>(0, 0)</code>，右下角坐标为 <code>(m - 1, n - 1)</code>。请你找出所有 <strong>农场组</strong> 最左上角和最右下角的坐标。一个左上角坐标为 <code>(r1, c1)</code> 且右下角坐标为 <code>(r2, c2)</code> 的 <strong>农场组</strong> 用长度为 4 的数组 <code>[r1, c1, r2, c2]</code> 表示。</p>
+
+<p>请你返回一个二维数组，它包含若干个长度为 4 的子数组，每个子数组表示 <code>land</code> 中的一个 <strong>农场组</strong>。如果没有任何农场组，请你返回一个空数组。可以以 <strong>任意顺序</strong> 返回所有农场组。</p>
+
+<p>&nbsp;</p>
+
+<p><strong class="example">示例 1：</strong></p>
+
+<p><img class="farmland-example-image" alt="农场矩阵 1、0、0；0、1、1；0、1、1，黄色格子组成两个农场组" src="/assets/img/posts/find-farmland-example-1.png" loading="lazy"></p>
+
+<pre>
+<strong>输入：</strong>land = [[1,0,0],[0,1,1],[0,1,1]]
+<strong>输出：</strong>[[0,0,0,0],[1,1,2,2]]
+<strong>解释：</strong>
+第一个农场组的左上角为 land[0][0]，右下角为 land[0][0]。
+第二个农场组的左上角为 land[1][1]，右下角为 land[2][2]。
+</pre>
+
+<p><strong class="example">示例 2：</strong></p>
+
+<p><img class="farmland-example-image" alt="由四个 1 组成的 2 乘 2 农场矩阵" src="/assets/img/posts/find-farmland-example-2.png" loading="lazy"></p>
+
+<pre>
+<strong>输入：</strong>land = [[1,1],[1,1]]
+<strong>输出：</strong>[[0,0,1,1]]
+<strong>解释：</strong>
+第一个农场组左上角为 land[0][0]，右下角为 land[1][1]。
+</pre>
+
+<p><strong class="example">示例 3：</strong></p>
+
+<p><img class="farmland-example-image" alt="只包含一个 0 的 1 乘 1 矩阵" src="/assets/img/posts/find-farmland-example-3.png" loading="lazy"></p>
+
+<pre>
+<strong>输入：</strong>land = [[0]]
+<strong>输出：</strong>[]
+<strong>解释：</strong>
+没有任何农场组。
+</pre>
+
+<p>&nbsp;</p>
+
+<p><strong>提示：</strong></p>
+
+<ul>
+	<li><code>m == land.length</code></li>
+	<li><code>n == land[i].length</code></li>
+	<li><code>1 &lt;= m, n &lt;= 300</code></li>
+	<li><code>land</code> 只包含 <code>0</code> 和 <code>1</code>。</li>
+	<li>农场组都是 <strong>矩形</strong> 的形状。</li>
+</ul>
+
+##### 思路
+
+每个矩形农场组只有最左上角的格子同时满足：自身为 `1`、左边不是 `1`、上边不是 `1`。找到这个起点后，分别向下、向右延伸，就能得到矩形的最后一行和最后一列。由于农场组互不相邻且都是矩形，从左上角扫描时可以保证每个农场组只被记录一次。
+
+##### 我的作答
+
+```c
+/**
+ * Return an array of arrays of size *returnSize.
+ * The sizes of the arrays are returned as *returnColumnSizes array.
+ * Note: Both returned array and *columnSizes array must be malloced, assume caller calls free().
+ */
+int** findFarmland(int** land, int landSize, int* landColSize, int* returnSize, int** returnColumnSizes) {
+    int m = landSize;
+    int n = landColSize[0];
+
+    // 互不相邻的农场组最多有 (m * n + 1) / 2 个。
+    int **result = (int **)malloc(sizeof(int *) * (m * n + 1) / 2);
+    *returnColumnSizes = (int *)malloc(sizeof(int) * (m * n + 1) / 2);
+    *returnSize = 0;
+
+    int column, row;
+    for (int i = 0; i < m; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            // 只有农场组的左上角才需要开始统计：
+            // 当前格为 1，且左边、上边都不是农场土地。
+            if (land[i][j] != 1 || (j != 0 && land[i][j - 1] == 1) || (i != 0 && land[i - 1][j]))
+            {
+                continue;
+            }
+
+            int row = i;
+            int column = j;
+
+            // 从左上角向下，找到农场组的最后一行。
+            while (row + 1 < m && land[row + 1][j] == 1)
+            {
+                row++;
+            }
+
+            // 从左上角向右，找到农场组的最后一列。
+            while (column + 1 < n && land[i][column + 1] == 1)
+            {
+                column++;
+            }
+
+            result[*returnSize] = (int *)malloc(sizeof(int) * 4);
+            result[*returnSize][0] = i;
+            result[*returnSize][1] = j;
+            result[*returnSize][2] = row;
+            result[*returnSize][3] = column;
+            (*returnColumnSizes)[*returnSize] = 4;
+            (*returnSize)++;
+        }
+    }
+
+    return result;
+}
+```
+
+##### 复杂度分析
+
+- 时间复杂度：`O(mn)`。每个格子最多被扫描常数次。
+- 空间复杂度：除返回结果外为 `O(1)`；最坏情况下返回结果需要保存 `O(mn)` 个农场组坐标。
+
+---
+
+#### <span id="leetcode-3738"></span>14. 力扣 3738：替换至多一个元素后最长非递减子数组
+
+**题号：** 3738<br>
+**题目：** 替换至多一个元素后最长非递减子数组<br>
+**难度：** 中等
+
+##### 题目要求
+
+<p>给你一个整数数组 <code>nums</code>。</p>
+
+<p>你被允许 <strong>最多</strong> 将数组中的一个元素替换为任何其他整数值。</p>
+
+<p>返回在执行至多一次替换后，可以获得的 <strong>最长非递减子数组</strong> 的长度。</p>
+
+<p><strong>子数组</strong> 是数组中一段连续的元素序列。</p>
+
+<p>如果数组中的每个元素都大于或等于其前一个元素（如果存在），则称该数组为 <strong>非递减</strong> 的。</p>
+
+<p>&nbsp;</p>
+
+<p><strong class="example">示例 1：</strong></p>
+
+<pre>
+<strong>输入：</strong>nums = [1,2,3,1,2]
+<strong>输出：</strong>4
+<strong>解释：</strong>
+将 nums[3] = 1 替换为 3 得到数组 [1,2,3,3,2]。
+最长非递减子数组是 [1,2,3,3]，其长度为 4。
+</pre>
+
+<p><strong class="example">示例 2：</strong></p>
+
+<pre>
+<strong>输入：</strong>nums = [2,2,2,2,2]
+<strong>输出：</strong>5
+<strong>解释：</strong>
+nums 中的所有元素都相等，因此它本身已是非递减的，整个 nums 构成一个长度为 5 的子数组。
+</pre>
+
+<p>&nbsp;</p>
+
+<p><strong>提示：</strong></p>
+
+<ul>
+	<li><code>1 &lt;= nums.length &lt;= 10<sup>5</sup></code></li>
+	<li><code>-10<sup>9</sup> &lt;= nums[i] &lt;= 10<sup>9</sup></code></li>
+</ul>
+
+##### 思路
+
+先分别预处理：
+
+- `left[i]`：以 `i` 结尾的最长非递减子数组长度；
+- `right[i]`：以 `i` 开头的最长非递减子数组长度。
+
+接着枚举被替换的位置 `i`。如果只接上左段或右段，长度是较长一侧再加 `1`；如果同时接上左右两段，还必须满足 `nums[i - 1] <= nums[i + 1]`，此时可以把 `nums[i]` 替换成位于两者之间的值，得到 `left[i - 1] + right[i + 1] + 1`。
+
+##### 解法一：逐分支判断
+
+```c
+int longestSubarray(int* nums, int numsSize) {
+    int *left = (int *)malloc(numsSize * sizeof(int));
+    int *right = (int *)malloc(numsSize * sizeof(int));
+    int result = 0;
+
+    if (numsSize == 1)
+    {
+        result = 1;
+        free(left);
+        free(right);
+        return result;
+    }
+
+    // left[i] 记录以 i 结尾的最长非递减子数组长度。
+    left[0] = 1;
+    for (int i = 1; i < numsSize; i++)
+    {
+        if (nums[i] >= nums[i - 1])
+        {
+            left[i] = left[i - 1] + 1;
+        }
+        else
+        {
+            left[i] = 1;
+        }
+    }
+
+    // right[i] 记录以 i 开头的最长非递减子数组长度。
+    right[numsSize - 1] = 1;
+    for (int i = numsSize - 2; i >= 0; i--)
+    {
+        if (nums[i] <= nums[i + 1])
+        {
+            right[i] = right[i + 1] + 1;
+        }
+        else
+        {
+            right[i] = 1;
+        }
+    }
+
+    int curMax = 0;
+    for (int i = 0; i < numsSize; i++)
+    {
+        // 当左侧长度更长时，把 nums[i] 接到左侧序列末尾。
+        if (i != 0 && i != numsSize - 1 && left[i - 1] > right[i + 1])
+        {
+            if (curMax < left[i - 1] + 1)
+            {
+                curMax = left[i - 1] + 1;
+            }
+        }
+
+        // 当右侧长度更长时，把 nums[i] 放到右侧序列开头。
+        if (i != 0 && i != numsSize - 1 && left[i - 1] < right[i + 1])
+        {
+            if (curMax < right[i + 1] + 1)
+            {
+                curMax = right[i + 1] + 1;
+            }
+        }
+
+        // 首元素被替换时，只能向右衔接。
+        if (i == 0 && curMax < right[i + 1] + 1)
+            curMax = right[i + 1] + 1;
+
+        // 尾元素被替换时，只能向左衔接。
+        if (i == numsSize - 1 && curMax < left[i - 1] + 1)
+            curMax = left[i - 1] + 1;
+
+        // 中间位置同时衔接左右两段时，还需保证两端可以直接过渡。
+        if (i != 0 && i != numsSize - 1 && nums[i - 1] <= nums[i + 1])
+        {
+            if (curMax < left[i - 1] + right[i + 1] + 1)
+            {
+                curMax = left[i - 1] + right[i + 1] + 1;
+            }
+        }
+    }
+
+    result = curMax;
+    free(left);
+    free(right);
+    return result;
+}
+```
+
+这版把左右边界、左右长度不等和两侧同时衔接分别写成独立分支。需要注意的是，它只更新严格更长的一侧；当左右长度相等且不能双向衔接时，会漏掉长度为 `left[i - 1] + 1` 的候选，因此以解法二作为最终版本。
+
+<div class="solution-divider" role="separator" aria-label="解法一与解法二分隔"></div>
+
+##### 解法二：统一边界写法
+
+```c
+int longestSubarray(int* nums, int numsSize) {
+    int result = 0;
+    if (numsSize == 1)
+    {
+        result = 1;
+        return result;
+    }
+
+    int *left = (int *)malloc(numsSize * sizeof(int));
+    int *right = (int *)malloc(numsSize * sizeof(int));
+
+    // left[i] 记录以 i 结尾的最长非递减子数组长度。
+    left[0] = 1;
+    for (int i = 1; i < numsSize; i++)
+    {
+        if (nums[i] >= nums[i - 1])
+        {
+            left[i] = left[i - 1] + 1;
+        }
+        else
+        {
+            left[i] = 1;
+        }
+    }
+
+    // right[i] 记录以 i 开头的最长非递减子数组长度。
+    right[numsSize - 1] = 1;
+    for (int i = numsSize - 2; i >= 0; i--)
+    {
+        if (nums[i] <= nums[i + 1])
+        {
+            right[i] = right[i + 1] + 1;
+        }
+        else
+        {
+            right[i] = 1;
+        }
+    }
+
+    int curMax = 0;
+    for (int i = 0; i < numsSize; i++)
+    {
+        // 边界位置没有某一侧，缺失的一侧长度记为 0。
+        int leftlen = (i > 0) ? left[i - 1] : 0;
+        int rightlen = (i < numsSize - 1) ? right[i + 1] : 0;
+
+        // 替换 nums[i] 后，至少可以连接左侧或右侧中较长的一段。
+        int oneSide = (leftlen > rightlen) ? leftlen + 1 : rightlen + 1;
+        if (oneSide > curMax)
+        {
+            curMax = oneSide;
+        }
+
+        // 两侧可以同时连接时，替换 nums[i] 后可得到完整跨度。
+        if (leftlen > 0 && rightlen > 0 && nums[i - 1] <= nums[i + 1])
+        {
+            if (curMax < leftlen + rightlen + 1)
+            {
+                curMax = leftlen + rightlen + 1;
+            }
+        }
+    }
+
+    result = curMax;
+    free(left);
+    free(right);
+    return result;
+}
+```
+
+##### 复杂度分析
+
+- 时间复杂度：`O(n)`。正反扫描和枚举替换位置各执行一次线性遍历。
+- 空间复杂度：`O(n)`。使用两个长度为 `n` 的辅助数组。
+
+---
+
+#### <span id="leetcode-3872"></span>15. 力扣 3872：替换最多一个元素后的最长等差子数组
+
+**题号：** 3872<br>
+**题目：** 替换最多一个元素后的最长等差子数组<br>
+**难度：** 中等
+
+##### 题目要求
+
+<p>给你一个整数数组 <code>nums</code>。</p>
+
+<p>如果子数组中相邻元素的差值是一个常数，那么这个子数组被称为 <strong>等差子数组</strong>。</p>
+
+<p>你可以将 <code>nums</code> 中的 <strong>最多</strong> 一个元素替换为任意一个<strong>整数</strong>。然后，从 <code>nums</code> 中选择一个等差子数组。</p>
+
+<p>返回一个整数，该整数表示你可以选择的 <strong>最长</strong> 等差子数组的长度。</p>
+
+<p><strong>子数组</strong> 是数组中一段连续的元素序列。</p>
+
+<p>&nbsp;</p>
+
+<p><strong class="example">示例 1：</strong></p>
+
+<pre>
+<strong>输入：</strong>nums = [9,7,5,10,1]
+<strong>输出：</strong>5
+<strong>解释：</strong>
+将 nums[3] = 10 替换为 3，数组变为 [9,7,5,3,1]。
+选择子数组 [9,7,5,3,1]，它是等差子数组，相邻元素的公差为 -2。
+</pre>
+
+<p><strong class="example">示例 2：</strong></p>
+
+<pre>
+<strong>输入：</strong>nums = [1,2,6,7]
+<strong>输出：</strong>3
+<strong>解释：</strong>
+将 nums[0] = 1 替换为 -2，数组变为 [-2,2,6,7]。
+选择子数组 [-2,2,6]，它是等差子数组，相邻元素的公差为 4。
+</pre>
+
+<p>&nbsp;</p>
+
+<p><strong>提示：</strong></p>
+
+<ul>
+	<li><code>4 &lt;= nums.length &lt;= 10<sup>5</sup></code></li>
+	<li><code>1 &lt;= nums[i] &lt;= 10<sup>5</sup></code></li>
+</ul>
+
+##### 思路
+
+与上一题类似，先分别计算以每个位置结尾、开头的等差子数组长度 `left[i]` 和 `right[i]`，初始两项都可以构成长度为 `2` 的等差子数组。
+
+枚举被替换的位置 `i` 时，除了可以连接较长的一侧并在末尾补上 `nums[i]`，还要判断能否只借用一个相邻元素来衔接右侧或左侧的等差序列，以及能否同时衔接左右两段。衔接左右两侧时，`nums[i]` 应等于两端中点，因此两段公差的绝对值相等且方向相同，同时满足 `nums[i + 1] - nums[i - 1]` 等于两倍公差。
+
+##### 解法一：逐项判断衔接条件
+
+```c
+int longestArithmetic(int* nums, int numsSize) {
+    int result = 0;
+    if (numsSize <= 3)
+    {
+        return numsSize;
+    }
+
+    int *left = (int *)malloc(sizeof(int) * numsSize);
+    int *right = (int *)malloc(sizeof(int) * numsSize);
+
+    // left[i] 记录以 i 结尾的最长等差子数组长度。
+    left[0] = 1;
+    left[1] = 2;
+    for (int i = 2; i < numsSize; i++)
+    {
+        if (nums[i] - nums[i - 1] == nums[i - 1] - nums[i - 2])
+        {
+            left[i] = left[i - 1] + 1;
+        }
+        else
+        {
+            left[i] = 2;
+        }
+    }
+
+    // right[i] 记录以 i 开头的最长等差子数组长度。
+    right[numsSize - 1] = 1;
+    right[numsSize - 2] = 2;
+    for (int i = numsSize - 3; i >= 0; i--)
+    {
+        if (nums[i] - nums[i + 1] == nums[i + 1] - nums[i + 2])
+        {
+            right[i] = right[i + 1] + 1;
+        }
+        else
+        {
+            right[i] = 2;
+        }
+    }
+
+    int curMax = 0;
+    for (int i = 0; i < numsSize; i++)
+    {
+        int leftlen = (i > 0) ? left[i - 1] : 0;
+        int rightlen = (i < numsSize - 1) ? right[i + 1] : 0;
+
+        // 只接上较长的一侧。
+        int oneSide = (leftlen > rightlen) ? leftlen + 1 : rightlen + 1;
+        if (oneSide > curMax)
+            curMax = oneSide;
+
+        if (rightlen > 0 && leftlen > 0)
+        {
+            // 借用左侧一个元素，衔接右侧的等差序列。
+            if (rightlen >= 2 &&
+                (nums[i + 2] - nums[i + 1]) * 2 == nums[i + 1] - nums[i - 1] &&
+                curMax < rightlen + 2)
+            {
+                curMax = rightlen + 2;
+            }
+
+            // 借用右侧一个元素，衔接左侧的等差序列。
+            if (leftlen >= 2 &&
+                (nums[i - 2] - nums[i - 1]) * 2 == nums[i - 1] - nums[i + 1] &&
+                curMax < leftlen + 2)
+            {
+                curMax = leftlen + 2;
+            }
+
+            // 左右两段公差一致，并且中间位置正好补齐二倍公差。
+            if (leftlen >= 2 && rightlen >= 2 &&
+                nums[i + 2] - nums[i + 1] == nums[i - 1] - nums[i - 2] &&
+                (nums[i + 2] - nums[i + 1]) * 2 == nums[i + 1] - nums[i - 1] &&
+                curMax < leftlen + rightlen + 1)
+            {
+                curMax = leftlen + rightlen + 1;
+            }
+        }
+    }
+
+    result = curMax;
+    free(left);
+    free(right);
+    return result;
+}
+```
+
+这版直接展开左右边界和各类衔接条件，便于逐步核对每一种组合。
+
+<div class="solution-divider" role="separator" aria-label="解法一与解法二分隔"></div>
+
+##### 解法二：拆分公差变量
+
+```c
+int longestArithmetic(int* nums, int numsSize) {
+    int result = 0;
+    if (numsSize <= 3)
+    {
+        return numsSize;
+    }
+
+    int *left = (int *)malloc(sizeof(int) * numsSize);
+    int *right = (int *)malloc(sizeof(int) * numsSize);
+
+    // left[i] 记录以 i 结尾的最长等差子数组长度。
+    left[0] = 1;
+    left[1] = 2;
+    for (int i = 2; i < numsSize; i++)
+    {
+        if (nums[i] - nums[i - 1] == nums[i - 1] - nums[i - 2])
+        {
+            left[i] = left[i - 1] + 1;
+        }
+        else
+        {
+            left[i] = 2;
+        }
+    }
+
+    // right[i] 记录以 i 开头的最长等差子数组长度。
+    right[numsSize - 1] = 1;
+    right[numsSize - 2] = 2;
+    for (int i = numsSize - 3; i >= 0; i--)
+    {
+        if (nums[i] - nums[i + 1] == nums[i + 1] - nums[i + 2])
+        {
+            right[i] = right[i + 1] + 1;
+        }
+        else
+        {
+            right[i] = 2;
+        }
+    }
+
+    int curMax = 0;
+    for (int i = 0; i < numsSize; i++)
+    {
+        // 边界位置缺失的一侧长度记为 0。
+        int leftlen = (i > 0) ? left[i - 1] : 0;
+        int rightlen = (i < numsSize - 1) ? right[i + 1] : 0;
+
+        // 只接上较长的一侧，并把当前元素放在序列末尾。
+        int oneSide = (leftlen > rightlen) ? leftlen + 1 : rightlen + 1;
+        if (oneSide > curMax)
+            curMax = oneSide;
+
+        if (rightlen > 0 && leftlen > 0)
+        {
+            // nums[i + 1] - nums[i - 1] 是跨过 nums[i] 时两份公差的差。
+            int gap = nums[i + 1] - nums[i - 1];
+
+            // 只借用左侧一个元素衔接右侧等差序列。
+            if (rightlen >= 2)
+            {
+                int dright = nums[i + 2] - nums[i + 1];
+                if (dright * 2 == gap && curMax < rightlen + 2)
+                    curMax = rightlen + 2;
+            }
+
+            // 只借用右侧一个元素衔接左侧等差序列。
+            if (leftlen >= 2)
+            {
+                int dleft = nums[i - 1] - nums[i - 2];
+                if (dleft * 2 == gap && curMax < leftlen + 2)
+                    curMax = leftlen + 2;
+            }
+
+            // 同时衔接左右两段完整等差序列。
+            if (leftlen >= 2 && rightlen >= 2)
+            {
+                int dleft = nums[i - 1] - nums[i - 2];
+                int dright = nums[i + 2] - nums[i + 1];
+                if (dleft == dright && dleft * 2 == gap && curMax < leftlen + rightlen + 1)
+                    curMax = leftlen + rightlen + 1;
+            }
+        }
+    }
+
+    result = curMax;
+    free(left);
+    free(right);
+    return result;
+}
+```
+
+##### 复杂度分析
+
+- 时间复杂度：`O(n)`。动态规划预处理和枚举替换位置都只进行线性次操作。
+- 空间复杂度：`O(n)`。使用两个长度为 `n` 的辅助数组。
+
+---
+
 ### 困难
 
-13. [13. 力扣 42：接雨水](#leetcode-42)
+16. [16. 力扣 42：接雨水](#leetcode-42)
+17. [17. 力扣 3500：将数组分割为子数组的最小代价](#leetcode-3500)
 
-#### <span id="leetcode-42"></span>13. 力扣 42：接雨水
+#### <span id="leetcode-42"></span>16. 力扣 42：接雨水
 
 **题号：** 42<br>
 **题目：** 接雨水<br>
@@ -1407,3 +2025,119 @@ int trap(int* height, int heightSize) {
 
 - 时间复杂度：`O(n)`。分别进行一次正向遍历和一次反向遍历。
 - 空间复杂度：`O(1)`。只使用常数个累计变量，没有创建左右最大值数组。
+
+---
+
+#### <span id="leetcode-3500"></span>17. 力扣 3500：将数组分割为子数组的最小代价
+
+**题号：** 3500<br>
+**题目：** 将数组分割为子数组的最小代价<br>
+**难度：** 困难
+
+##### 题目要求
+
+<p>给你两个长度相等的整数数组 <code>nums</code> 和 <code>cost</code>，和一个整数 <code>k</code>。</p>
+
+<p>你可以将 <code>nums</code> 分割成多个子数组。第 <code>i</code> 个子数组由元素 <code>nums[l..r]</code> 组成，其代价为：</p>
+
+<ul>
+	<li><code>(nums[0] + nums[1] + ... + nums[r] + k * i) * (cost[l] + cost[l + 1] + ... + cost[r])</code>。</li>
+</ul>
+
+<p><strong>注意</strong>，<code>i</code> 表示子数组的顺序：第一个子数组为 <code>1</code>，第二个为 <code>2</code>，依此类推。</p>
+
+<p>返回通过任何有效划分得到的 <strong>最小总代价</strong>。</p>
+
+<p><strong>子数组</strong> 是一个连续的 <strong>非空</strong> 元素序列。</p>
+
+<p>&nbsp;</p>
+
+<p><strong class="example">示例 1：</strong></p>
+
+<pre>
+<strong>输入：</strong>nums = [3,1,4], cost = [4,6,6], k = 1
+<strong>输出：</strong>110
+<strong>解释：</strong>
+将 nums 分割为子数组 [3, 1] 和 [4]，得到最小总代价。
+第一个子数组 [3,1] 的代价是 (3 + 1 + 1 * 1) * (4 + 6) = 50。
+第二个子数组 [4] 的代价是 (3 + 1 + 4 + 1 * 2) * 6 = 60。
+</pre>
+
+<p><strong class="example">示例 2：</strong></p>
+
+<pre>
+<strong>输入：</strong>nums = [4,8,5,1,14,2,2,12,1], cost = [7,2,8,4,2,2,1,1,2], k = 7
+<strong>输出：</strong>985
+<strong>解释：</strong>
+将 nums 分割为子数组 [4, 8, 5, 1]，[14, 2, 2] 和 [12, 1]，得到最小总代价。
+第一个子数组 [4, 8, 5, 1] 的代价是 (4 + 8 + 5 + 1 + 7 * 1) * (7 + 2 + 8 + 4) = 525。
+第二个子数组 [14, 2, 2] 的代价是 (4 + 8 + 5 + 1 + 14 + 2 + 2 + 7 * 2) * (2 + 2 + 1) = 250。
+第三个子数组 [12, 1] 的代价是 (4 + 8 + 5 + 1 + 14 + 2 + 2 + 12 + 1 + 7 * 3) * (1 + 2) = 210。
+</pre>
+
+<p>&nbsp;</p>
+
+<p><strong>提示：</strong></p>
+
+<ul>
+	<li><code>1 &lt;= nums.length &lt;= 1000</code></li>
+	<li><code>cost.length == nums.length</code></li>
+	<li><code>1 &lt;= nums[i], cost[i] &lt;= 1000</code></li>
+	<li><code>1 &lt;= k &lt;= 1000</code></li>
+</ul>
+
+##### 思路
+
+先用前缀和 `sumnums`、`sumcost`，使任意区间 `[i, p - 1]` 的 `nums` 和与 `cost` 和都能在 `O(1)` 时间内取得。
+
+定义 `dp[i]` 为从下标 `i` 开始分割数组时的最小代价。枚举第一段的结束位置 `p`，当前段按“第一段”计算，即其号码部分使用 `k`；而后续每一段的序号都会整体加一，因此后缀所有元素还要额外承担 `k * (sumcost[n] - sumcost[p])`。把当前段代价、序号顺延代价和 `dp[p]` 相加，取最小值即可。
+
+##### 我的作答
+
+```c
+long long minimumCost(int* nums, int numsSize, int* cost, int costSize, int k) {
+    // 前缀和：sumnums[p] 表示 nums[0..p-1] 之和，
+    // sumcost[p] 表示 cost[0..p-1] 之和。
+    long long *sumnums = (long long *)malloc(sizeof(long long) * (numsSize + 1));
+    long long *sumcost = (long long *)malloc(sizeof(long long) * (costSize + 1));
+    sumnums[0] = 0;
+    sumcost[0] = 0;
+    for (int i = 1; i < numsSize + 1; i++)
+    {
+        sumnums[i] = sumnums[i - 1] + nums[i - 1];
+        sumcost[i] = sumcost[i - 1] + cost[i - 1];
+    }
+
+    // dp[i] 表示从 i 开始划分时能得到的最小总代价。
+    long long *dp = (long long *)malloc(sizeof(long long) * (numsSize + 1));
+    dp[numsSize] = 0;
+    for (int i = numsSize - 1; i >= 0; i--)
+    {
+        long long best = LLONG_MAX;
+
+        // p 是当前第一段 [i, p - 1] 的结束位置（不包含 p）。
+        for (int p = i + 1; p <= numsSize; p++)
+        {
+            long long segmentcost = (sumnums[p] + k) * (sumcost[p] - sumcost[i]);
+
+            // 后续每一段的编号都会多 1，因此要给后缀的 cost 总和再加一份 k。
+            long long changecost = k * (sumcost[numsSize] - sumcost[p]);
+            long long temp = segmentcost + changecost + dp[p];
+            if (temp < best)
+            {
+                best = temp;
+            }
+
+            dp[i] = best;
+        }
+    }
+
+    long long result = dp[0];
+    return result;
+}
+```
+
+##### 复杂度分析
+
+- 时间复杂度：`O(n²)`。状态数为 `n`，每个状态枚举后续所有切分点。
+- 空间复杂度：`O(n)`。使用两个前缀和数组和一个动态规划数组。

@@ -1101,6 +1101,20 @@ article[data-toc] .content {
   line-height: 1.85;
 }
 
+.content .farmland-example-image {
+  display: block;
+  width: min(100%, 22rem);
+  max-width: 22rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.content .solution-divider {
+  width: min(100%, 14rem);
+  margin: 2.25rem auto 2rem;
+  border-top: 1px solid var(--main-border-color);
+}
+
 /* Keep every generated Contents level visible and independently clickable. */
 #toc-wrapper,
 #toc-popup-content {

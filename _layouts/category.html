@@ -10,12 +10,17 @@ layout: page
 
 {% for post in posts %}
   {% assign child_category = '' %}
-  {% if post.categories[0] == page.title %}
-    {% assign child_category = post.categories[1] %}
-  {% elsif post.categories[1] == page.title %}
-    {% assign child_category = post.categories[2] %}
-  {% elsif post.categories[2] == page.title %}
-    {% assign child_category = post.categories[3] %}
+  {% assign category_index = 0 %}
+
+  {% for category in post.categories %}
+    {% if category == page.title %}
+      {% assign category_index = forloop.index %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+
+  {% if category_index > 0 and category_index < post.categories.size %}
+    {% assign child_category = post.categories[category_index] %}
   {% endif %}
 
   {% if child_category != '' %}
@@ -111,32 +116,32 @@ layout: page
       </ul>
     </div>
   </div>
-{% else %}
-  <div id="page-category" class="tag-archive">
-    <header class="tag-archive-header">
-      <div>
-        <p class="tag-index-eyebrow">CATEGORY ARCHIVE</p>
-        <h1>
-          <i class="far fa-folder-open fa-fw" aria-hidden="true"></i>
-          {{ page.title }}
-        </h1>
-        <p class="tag-archive-description">共 {{ posts | size }} 篇归入此分类的文章。</p>
-      </div>
-      <a class="tag-archive-back" href="{{ '/categories/' | relative_url }}">
-        <i class="fas fa-arrow-left fa-xs" aria-hidden="true"></i>
-        全部分类
-      </a>
-    </header>
-
-    <ul class="tag-archive-posts">
-      {% for post in posts %}
-        <li>
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-          <time datetime="{{ post.date | date_to_xmlschema }}">
-            {{ post.date | date: '%Y-%m-%d' }}
-          </time>
-        </li>
-      {% endfor %}
-    </ul>
-  </div>
 {% endif %}
+
+<div id="page-category" class="tag-archive">
+  <header class="tag-archive-header">
+    <div>
+      <p class="tag-index-eyebrow">CATEGORY ARCHIVE</p>
+      <h1>
+        <i class="far fa-folder-open fa-fw" aria-hidden="true"></i>
+        {{ page.title }}
+      </h1>
+      <p class="tag-archive-description">共 {{ posts | size }} 篇归入此分类的文章。</p>
+    </div>
+    <a class="tag-archive-back" href="{{ '/categories/' | relative_url }}">
+      <i class="fas fa-arrow-left fa-xs" aria-hidden="true"></i>
+      全部分类
+    </a>
+  </header>
+
+  <ul class="tag-archive-posts">
+    {% for post in posts %}
+      <li>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <time datetime="{{ post.date | date_to_xmlschema }}">
+          {{ post.date | date: '%Y-%m-%d' }}
+        </time>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
