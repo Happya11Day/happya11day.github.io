@@ -1122,9 +1122,32 @@ article[data-toc] .content {
     max-height: none;
     overflow: visible;
   }
+
+  .toc-link[href*='考研真题'],
+  .toc-link[href*='%E8%80%83%E7%A0%94%E7%9C%9F%E9%A2%98'] {
+    color: var(--link-color) !important;
+    font-weight: 700;
+  }
 }
 
-.distance-number-line {
+.exam-badge {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0.1rem 0.42rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 999px;
+  background: var(--card-hover-bg);
+  color: var(--link-color);
+  font-size: 0.58em;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  vertical-align: 0.16em;
+  white-space: nowrap;
+}
+
+.distance-number-line,
+.topic-diagram {
   margin: 1.5rem auto;
   padding: 1rem 1.15rem 0.8rem;
   overflow-x: auto;
@@ -1134,7 +1157,8 @@ article[data-toc] .content {
   color: var(--text-color);
 }
 
-.distance-number-line svg {
+.distance-number-line svg,
+.topic-diagram svg {
   display: block;
   width: 100%;
   max-width: 48rem;
@@ -1142,7 +1166,12 @@ article[data-toc] .content {
   margin: 0 auto;
 }
 
-.distance-number-line figcaption {
+.topic-diagram svg {
+  min-width: 40rem;
+}
+
+.distance-number-line figcaption,
+.topic-diagram figcaption {
   margin-top: 0.35rem;
   color: var(--text-muted-color);
   font-size: 0.85rem;
